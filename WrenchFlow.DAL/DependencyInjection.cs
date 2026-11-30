@@ -12,6 +12,10 @@ public static class DependencyInjection
         services.AddScoped<IPersonRepository, PersonRepository>();
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<IVehicleRepository, VehicleRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IJobOrderRepository, JobOrderRepository>();
+        services.AddScoped<IJobOrderFaultRepository, JobOrderFaultRepository>();
+        services.AddScoped<IJobOrderFaultAssignmentRepository, JobOrderFaultAssignmentRepository>();
         return services;
     }
 }

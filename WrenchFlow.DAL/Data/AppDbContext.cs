@@ -324,6 +324,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.PasswordHash).HasMaxLength(256);
             entity.Property(e => e.PersonId).HasColumnName("PersonID");
+            entity.Property(e => e.Role)
+                .HasMaxLength(20)
+                .HasDefaultValue("Technician");
             entity.Property(e => e.Username).HasMaxLength(50);
 
             entity.HasOne(d => d.Person).WithOne(p => p.User)

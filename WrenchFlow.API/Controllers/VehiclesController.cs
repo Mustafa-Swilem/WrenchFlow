@@ -1,10 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WrenchFlow.BLL.DTOs.Vehicles;
 using WrenchFlow.BLL.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using WrenchFlow.BLL.Enums;
 
 namespace WrenchFlow.API.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.AdminOrReceptionist)]
 [Route("api/vehicles")]
 public class VehiclesController : ControllerBase
 {

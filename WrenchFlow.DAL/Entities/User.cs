@@ -17,6 +17,8 @@ public partial class User
 
     public DateTime CreatedDate { get; set; }
 
+    public string Role { get; set; } = null!;
+
     public virtual ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
 
     public virtual ICollection<Customer> Customers { get; set; } = new List<Customer>();

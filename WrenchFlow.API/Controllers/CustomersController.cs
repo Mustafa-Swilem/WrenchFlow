@@ -1,10 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WrenchFlow.BLL.DTOs.Customers;
+using WrenchFlow.BLL.Enums;
 using WrenchFlow.BLL.Services.Interfaces;
 
 namespace WrenchFlow.API.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.AdminOrReceptionist)]
 [Route("api/customers")]
 public class CustomersController : ControllerBase
 {
