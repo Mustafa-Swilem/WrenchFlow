@@ -16,6 +16,9 @@ public static class DependencyInjection
         services.AddScoped<IJobOrderRepository, JobOrderRepository>();
         services.AddScoped<IJobOrderFaultRepository, JobOrderFaultRepository>();
         services.AddScoped<IJobOrderFaultAssignmentRepository, JobOrderFaultAssignmentRepository>();
+        services.AddScoped<IJobOrderFaultSparePartRepository, JobOrderFaultSparePartRepository>();
+        services.AddScoped<IInvoiceRepository, InvoiceRepository>();
+        services.AddScoped<IPaymentRepository, PaymentRepository>();
         return services;
     }
 }
