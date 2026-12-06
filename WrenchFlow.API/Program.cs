@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using WrenchFlow.API.Filters;
 using WrenchFlow.API.Middlewares;
 using WrenchFlow.BLL;
 using WrenchFlow.BLL.Settings;
@@ -45,7 +46,11 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ActivityLogFilter>();
+});
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -83,8 +88,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthentication();   // ??? ????
-app.UseAuthorization();    // ????? ???
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 
