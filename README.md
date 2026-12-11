@@ -1,91 +1,85 @@
-# WrenchFlow – Backend API
+# WrenchFlow
 
-**WrenchFlow** is a vehicle repair workshop management system designed to manage the daily operations of an automotive repair workshop, from customer registration and vehicle tracking to job orders, technician assignments, spare parts, invoices, and payments.
+**A Vehicle Repair Workshop Management System**
 
-This repository contains the **Backend RESTful API**, built with ASP.NET Core Web API and Entity Framework Core.
+WrenchFlow is a vehicle repair workshop management system designed to organize and manage the daily operations of an automotive repair workshop. It helps manage customers, vehicles, job orders, technicians, spare parts, invoices, payments, and vehicle releases through a structured backend API and a separate frontend application.
 
-> **Project Type:** Training / Graduation Project  
-> **Project Status:** Completed  
-> **Backend:** ASP.NET Core Web API  
-> **Frontend:** React + Vite
+> Training / Graduation Project
 
----
+## Project Status
 
-## Related Repositories
+**Completed**
 
-- **Backend:** [WrenchFlow – Backend API](https://github.com/Mustafa-Swilem/WrenchFlow)
-- **Frontend:** [WrenchFlow – Frontend Application](https://github.com/Mustafa-Swilem/WrenchFlow-Frontend)
+## Repositories
 
----
+The project is divided into two separate repositories:
 
-## Features
+- **Backend API:** [WrenchFlow](https://github.com/Mustafa-Swilem/WrenchFlow)
+- **Frontend Application:** [WrenchFlow-Frontend](https://github.com/Mustafa-Swilem/WrenchFlow-Frontend)
 
-WrenchFlow provides the core functionality needed to manage a vehicle repair workshop:
+## Main Features
 
-- **Customer Management:** Register, view, update, and manage customer information.
-- **Vehicle Management:** Maintain vehicle records and associate vehicles with their owners.
-- **User Management:** Manage workshop employees and technicians.
-- **Specialization Management:** Define technician specializations and their areas of expertise.
-- **Job Order Management:** Organize vehicle repair jobs and track their progress.
-- **Fault Management:** Record vehicle faults and associate them with job orders.
-- **Technician Assignments:** Assign repair tasks to technicians.
-- **Spare Parts Management:** Manage spare parts and their usage in repair jobs.
-- **Invoice Management:** Handle invoices and invoice items.
-- **Payment Management:** Record and track customer payments.
-- **Vehicle Release:** Manage the vehicle release process.
-- **Activity Logs:** Keep track of important system activities.
+- **Customer Management:** Create, view, update, and manage customer information.
+- **Vehicle Management:** Manage customer vehicles and their details.
+- **User Management:** Manage system users and their roles.
+- **Specialization Management:** Define technician specializations.
+- **Job Order Management:** Create and manage vehicle repair job orders.
+- **Fault Management:** Record faults associated with job orders.
+- **Technician Assignments:** Assign technicians to specific job order faults.
+- **Spare Parts Management:** Manage spare parts and their usage in repair operations.
+- **Invoice Management:** Generate and manage invoices and invoice items.
+- **Payment Management:** Record customer payments, including deposits and settlements.
+- **Vehicle Release Management:** Record vehicle release information.
+- **Activity Logs:** Track important system activities.
 
----
+## Technology Stack
 
-## Tech Stack
+### Backend
 
-| Technology | Purpose |
-|---|---|
-| C# | Main programming language |
-| ASP.NET Core Web API (.NET 8) | Backend API development |
-| Entity Framework Core 8 | ORM and database access |
-| Database First | Entity and DbContext generation |
-| SQL Server | Relational database |
-| Swagger / OpenAPI | API documentation and testing |
-| Visual Studio 2022 | Development environment |
+- C#
+- ASP.NET Core Web API (.NET 8)
+- Entity Framework Core 8
+- SQL Server
+- Database First Approach
+- Swagger / OpenAPI
+- Visual Studio 2022
 
----
+### Frontend
+
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
 
 ## Architecture
 
-The solution follows a **Three-Layer Architecture**, separating the application into three projects, each with a specific responsibility.
-
-| Layer | Project | Responsibility |
-|---|---|---|
-| Presentation Layer | `WrenchFlow.API` | Controllers, middleware, configuration, and Swagger |
-| Business Logic Layer | `WrenchFlow.BLL` | Services, interfaces, DTOs, mapping, and business rules |
-| Data Access Layer | `WrenchFlow.DAL` | Entities, DbContext, and repositories |
-
-### Dependency Flow
+The backend follows a **Three-Layer Architecture** to separate responsibilities and keep the code organized and maintainable.
 
 ```text
-WrenchFlow.API
-      |
-      v
-WrenchFlow.BLL
-      |
-      v
-WrenchFlow.DAL
-      |
-      v
-   SQL Server
+                 Frontend (React)
+                        |
+                        | HTTP Requests
+                        v
+                 WrenchFlow.API
+                        |
+                        v
+                   WrenchFlow.BLL
+                        |
+                        v
+                   WrenchFlow.DAL
+                        |
+                        v
+                    SQL Server
 ```
 
-### Architecture Principles
+### Project Layers
 
-- Controllers communicate with the Business Logic Layer through service interfaces.
-- DTOs are used to transfer data between the API and the Business Logic Layer.
-- Database entities are kept inside the Data Access Layer.
-- Business rules are handled by services rather than controllers.
-- Repository classes are responsible for database operations.
-- Asynchronous programming (`async` / `await`) is used for data-access and service operations.
-
----
+| Layer | Responsibility |
+|---|---|
+| WrenchFlow.API | Handles HTTP requests, API endpoints, and responses. |
+| WrenchFlow.BLL | Contains business logic and application services. |
+| WrenchFlow.DAL | Handles database access using Entity Framework Core. |
 
 ## Project Structure
 
@@ -97,75 +91,99 @@ WrenchFlow/
 │
 ├── WrenchFlow.API/
 │   ├── Controllers/
-│   ├── Middlewares/
 │   ├── Properties/
+│   ├── Program.cs
 │   ├── appsettings.json
-│   └── Program.cs
+│   └── WrenchFlow.API.csproj
 │
 ├── WrenchFlow.BLL/
-│   ├── DTOs/
-│   ├── Mapping/
 │   ├── Services/
-│   └── Exceptions/
+│   ├── Interfaces/
+│   └── WrenchFlow.BLL.csproj
 │
-└── WrenchFlow.DAL/
-    ├── Entities/
-    ├── Data/
-    │   └── AppDbContext.cs
-    └── Repositories/
+├── WrenchFlow.DAL/
+│   ├── Data/
+│   ├── Entities/
+│   └── WrenchFlow.DAL.csproj
+│
+├── WrenchFlow.sln
+└── README.md
 ```
 
----
+*Note: The structure above shows the main projects and folders. Some additional files and folders may exist in the repository.*
 
 ## Database Design
 
-The project uses **Microsoft SQL Server** with a database named `WrenchFlowDB`.
+The project uses **SQL Server** as its relational database management system.
 
-The database consists of 16 tables:
+The database name is:
+
+`WrenchFlowDB`
+
+The database contains 16 tables:
 
 | Table | Description |
 |---|---|
-| `People` | Shared personal information |
-| `Customers` | Customer records |
-| `Users` | Workshop employees and technicians |
-| `Specializations` | Technician specializations |
-| `UserSpecializations` | Relationship between users and specializations |
-| `Vehicles` | Customer vehicles |
-| `JobOrders` | Vehicle repair orders |
-| `JobOrderFaults` | Faults associated with job orders |
-| `JobOrderFaultAssignments` | Technician assignments for faults |
-| `SpareParts` | Spare parts inventory |
-| `JobOrderFaultSpareParts` | Spare parts used for specific faults |
-| `Invoices` | Invoices associated with repair orders |
-| `InvoiceItems` | Individual invoice items |
-| `Payments` | Customer payment records |
-| `VehicleReleases` | Vehicle release records |
-| `ActivityLogs` | System activity history |
+| People | Stores shared personal information. |
+| Customers | Stores customer-specific information. |
+| Users | Stores system users and technicians. |
+| Specializations | Stores technician specializations. |
+| UserSpecializations | Connects users with their specializations. |
+| Vehicles | Stores customer vehicle information. |
+| JobOrders | Stores vehicle repair job orders. |
+| JobOrderFaults | Stores faults associated with job orders. |
+| JobOrderFaultAssignments | Stores technician assignments for faults. |
+| SpareParts | Stores spare parts information. |
+| JobOrderFaultSpareParts | Connects repair faults with used spare parts. |
+| Invoices | Stores invoice information. |
+| InvoiceItems | Stores invoice details and items. |
+| Payments | Stores customer payment records. |
+| VehicleReleases | Stores vehicle release records. |
+| ActivityLogs | Stores system activity records. |
 
-### Database Design Notes
+### Database Relationships
 
-- A person can be registered as a customer, an employee/user, or both.
-- Customers can own multiple vehicles.
-- Job orders are associated with vehicles.
-- Job order faults can be assigned to technicians.
-- Spare parts can be associated with repair faults.
-- Invoices and payments are used to manage the financial side of repair orders.
-- Vehicle release records and activity logs support workshop operations and tracking.
+The database uses:
 
----
+- Primary Keys (PK)
+- Foreign Keys (FK)
+- One-to-One Relationships
+- One-to-Many Relationships
+- Many-to-Many Relationships
+- Unique Constraints
+- Check Constraints
+- Default Constraints
+
+## Database Script
+
+The repository includes a SQL Server database creation script:
+
+```text
+Database/
+└── WrenchFlowDB.sql
+```
+
+The `WrenchFlowDB.sql` script creates the `WrenchFlowDB` database and its database structure.
+
+It includes:
+
+- Database creation and configuration.
+- All 16 database tables.
+- Primary Keys and Foreign Keys.
+- Table relationships.
+- Default Constraints.
+- Check Constraints.
+- Unique Constraints and Indexes.
+
+**Important:** The script creates the database structure only. It does not contain sample data or pre-existing records.
+
+### SQL Server Compatibility
+
+The script uses SQL Server compatibility level 160, which corresponds to SQL Server 2022. If you are using an older SQL Server version, you may need to adjust the compatibility-level setting.
 
 ## Getting Started
 
 Follow these steps to run the backend locally.
-
-### Prerequisites
-
-Make sure you have installed:
-
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) with the ASP.NET and web development workload.
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
-- Microsoft SQL Server or SQL Server Express.
-- SQL Server Management Studio (SSMS).
 
 ### 1. Clone the Repository
 
@@ -173,12 +191,24 @@ Make sure you have installed:
 git clone https://github.com/Mustafa-Swilem/WrenchFlow.git
 ```
 
+Open the solution file:
+
+```text
+WrenchFlow.sln
+```
+
+using Visual Studio 2022.
+
 ### 2. Create the Database
 
-1. Open SQL Server Management Studio.
+1. Open SQL Server Management Studio (SSMS).
 2. Connect to your SQL Server instance.
-3. Open `Database/WrenchFlowDB.sql`.
-4. Execute the script to create the database and its tables.
+3. Open the file:
+
+   `Database/WrenchFlowDB.sql`
+
+4. Execute the script.
+5. Verify that the `WrenchFlowDB` database has been created.
 
 ### 3. Configure the Connection String
 
@@ -188,121 +218,114 @@ Open:
 WrenchFlow.API/appsettings.json
 ```
 
-Update the `DefaultConnection` value to match your SQL Server instance.
+Configure the connection string to match your local SQL Server instance.
 
 Example:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=WrenchFlowDB;Trusted_Connection=True;TrustServerCertificate=True"
+    "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=WrenchFlowDB;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
 
-Adjust the server name and authentication settings according to your local SQL Server configuration.
+Replace `YOUR_SERVER_NAME` with your SQL Server instance name.
 
-### 4. Run the API
+### 4. Build and Run the Backend
 
-1. Open the solution in Visual Studio 2022.
-2. Set `WrenchFlow.API` as the startup project.
-3. Build the solution.
-4. Run the project using **F5**.
+Open the solution in Visual Studio 2022.
+
+Set `WrenchFlow.API` as the startup project, then run the application using **F5**.
 
 ### 5. Open Swagger
 
-After the API starts, open the Swagger URL shown in the application output:
-
-```text
-https://localhost:<port>/swagger
-```
+After starting the API, open the Swagger URL displayed in the application output.
 
 Swagger provides an interface for exploring and testing the available API endpoints.
 
----
+## API Overview
 
-## API Endpoints
+The backend exposes RESTful API endpoints for the main system modules, including:
 
-The following endpoints are documented in this repository:
+- Customers
+- Vehicles
+- Users
+- Specializations
+- Job Orders
+- Faults
+- Technician Assignments
+- Spare Parts
+- Invoices
+- Payments
+- Vehicle Releases
+- Activity Logs
 
-| Resource | HTTP Method | Endpoint |
-|---|---|---|
-| Customers | GET | `/api/customers` |
-| Customers | POST | `/api/customers` |
-| Customers | GET | `/api/customers/{id}` |
-| Customers | PUT | `/api/customers/{id}` |
-| Customers | DELETE | `/api/customers/{id}` |
-| Vehicles | GET | `/api/vehicles` |
-| Vehicles | POST | `/api/vehicles` |
-| Vehicles | GET | `/api/vehicles/{id}` |
-| Vehicles | PUT | `/api/vehicles/{id}` |
-| Vehicles | GET | `/api/vehicles/by-customer/{customerId}` |
-| Specializations | GET | `/api/specializations` |
-| Specializations | POST | `/api/specializations` |
-| Specializations | GET | `/api/specializations/{id}` |
-| Specializations | PUT | `/api/specializations/{id}` |
-| Specializations | DELETE | `/api/specializations/{id}` |
+The exact available routes and HTTP methods can be explored through Swagger after running the API.
 
-For the complete and current API documentation, run the application and explore the Swagger interface.
+## Entity Framework Core – Database First
 
----
+The project uses the **Database First** approach with Entity Framework Core.
 
-## Regenerating Entities After Database Changes
+Entities and the database context are generated from the existing SQL Server database schema.
 
-The `Entities/` folder and `AppDbContext` are generated using Entity Framework Core Database First.
-
-If the database schema changes, you can regenerate them through the **Package Manager Console** in Visual Studio.
+To regenerate the entities and DbContext after database changes, use the following command in the Package Manager Console:
 
 ```powershell
-Scaffold-DbContext "Server=.;Database=WrenchFlowDB;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Entities -ContextDir Data -Context AppDbContext -NoOnConfiguring -Force -Project WrenchFlow.DAL -StartupProject WrenchFlow.API
+Scaffold-DbContext "Server=YOUR_SERVER_NAME;Database=WrenchFlowDB;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Entities -ContextDir Data -Context AppDbContext -Project WrenchFlow.DAL -StartupProject WrenchFlow.API -Force
 ```
 
-> **Important:** Generated files should not be edited manually. Use partial classes when you need to extend generated entities.
-
----
+Replace `YOUR_SERVER_NAME` with your SQL Server instance name.
 
 ## Development Workflow
 
-The project uses a feature-based Git workflow:
+The general development workflow is:
 
-1. Create a separate branch for each feature or module.
-2. Implement and test the changes.
-3. Commit the changes with a clear message.
-4. Open a Pull Request into the `main` branch.
+1. Update the database schema when needed.
+2. Regenerate the Entity Framework Core entities if the schema changes.
+3. Implement or update business logic in the BLL layer.
+4. Add or update API controllers in the API layer.
+5. Test API endpoints using Swagger.
+6. Connect the frontend application to the backend API.
 
-Example:
+## Frontend Application
+
+The React frontend is maintained in a separate repository:
+
+[WrenchFlow-Frontend](https://github.com/Mustafa-Swilem/WrenchFlow-Frontend)
+
+Clone it separately:
 
 ```bash
-git checkout -b feature/job-orders
+git clone https://github.com/Mustafa-Swilem/WrenchFlow-Frontend.git
 ```
 
-### Security Notes
+Follow the instructions in the frontend repository's README to install dependencies and run the application.
 
-- Do not commit passwords, API keys, or other sensitive configuration.
-- Keep environment-specific settings outside source control where appropriate.
-- Use ASP.NET Core User Secrets for sensitive development configuration, such as JWT keys.
+The frontend communicates with the backend through HTTP API requests.
 
----
+## Security Notes
+
+- Do not commit real database passwords or private credentials.
+- Use your own SQL Server connection string.
+- Keep sensitive configuration values out of public repositories.
+- Configure authentication and authorization appropriately for your environment.
 
 ## Future Improvements
 
-Although the project is completed, possible future enhancements include:
+Possible future enhancements include:
 
-- Expanding automated unit and integration test coverage.
-- Improving API documentation and examples.
-- Adding more advanced reporting and analytics.
-- Enhancing logging and monitoring.
-- Improving deployment and production configuration.
-
----
+- Automated testing.
+- Improved reporting and dashboard analytics.
+- Notifications for job order status changes.
+- Additional invoice and payment reports.
+- Enhanced deployment and production configuration.
 
 ## Author
 
 **Mustafa Swilem**
 
-- GitHub: [Mustafa-Swilem](https://github.com/Mustafa-Swilem)
-
----
+GitHub: [Mustafa-Swilem](https://github.com/Mustafa-Swilem)
 
 ## License
 
